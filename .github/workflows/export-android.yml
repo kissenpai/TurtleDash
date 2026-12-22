@@ -1,0 +1,28 @@
+name: Export Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # manual trigger
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    name: Build APK
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Godot
+        uses: firebelley/godot-export@v6.0.0
+        with:
+          godot_version: 4.3
+          template_version: 4.3.stable
+          export_name: Android
+          export_path: build/TurtleDash.apk
+          # debug keystore is auto-generated
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurtleDash-APK
+          path: build/TurtleDash.apk
